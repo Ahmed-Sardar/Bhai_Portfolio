@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-ivory font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: #b49a69;
+    color: #14263d;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b49a69;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-6 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-label;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-navy px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-ivory transition-all duration-300 ease-editorial hover:bg-navy-soft;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 border border-navy/25 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-navy transition-all duration-300 ease-editorial hover:border-gold-dark hover:bg-white/60 hover:text-gold-dark;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2.5 border border-ivory/25 px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-all duration-300 ease-editorial hover:border-gold hover:bg-white/5 hover:text-gold-soft;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 bg-gold px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy transition-all duration-300 ease-editorial hover:bg-gold-soft;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 bg-navy px-5 py-3 text-sm font-medium text-ivory shadow-lg transition-transform duration-200 focus:translate-y-0;
+  }
+
+  .field-label {
+    @apply block text-[10px] font-semibold uppercase tracking-[0.18em] text-navy/70;
+  }
+
+  .field-input {
+    @apply w-full border border-navy/10 bg-ivory px-4 py-3.5 text-[15px] leading-6 text-charcoal transition-colors duration-200 placeholder:text-charcoal/35 focus:border-gold focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
+
+@layer utilities {
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

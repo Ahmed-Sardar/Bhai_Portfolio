@@ -1,0 +1,21 @@
+{
+  "name": "saud-sardar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium executive portfolio for Saud Sardar.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "install:all": "npm install --include=dev && npm --prefix client install --include=dev && npm --prefix server install --include=dev",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "resume": "npm --prefix server run resume"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
