@@ -81,7 +81,13 @@ export default function Contact() {
                   <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
                   {contact.actions.call}
                 </a>
-                <a href={profile.emailHref} className="btn-light">
+                <a
+                  href={profile.emailComposeHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-light"
+                  aria-label={`${contact.actions.email} at ${profile.email} (opens Gmail in a new tab)`}
+                >
                   <Mail size={15} strokeWidth={1.7} aria-hidden="true" />
                   {contact.actions.email}
                 </a>

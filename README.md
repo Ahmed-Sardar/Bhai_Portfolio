@@ -6,7 +6,7 @@ A premium personal portfolio for **Saud Sardar**, Senior Business Development an
 
 - **Frontend:** React 18, Vite 6, JavaScript, Tailwind CSS 3, React Router 6, Framer Motion, Lucide React
 - **Backend:** Node.js, Express 4, express-validator, express-rate-limit, Helmet
-- **Email delivery:** Google Apps Script Web App with `MailApp.sendEmail()` through the owner's Gmail account. No Resend, no SMTP, no paid email provider and no custom domain.
+- **Email delivery:** Two independent contact methods: (1) a Google Apps Script Web App with `MailApp.sendEmail()` through the owner's Gmail account, and (2) a direct Gmail compose link that opens in a new browser tab. The clickable email address uses `mailto:`. No Resend, no SMTP, no paid email provider and no custom domain.
 - **Data:** Structured JavaScript data files in `client/src/data/`
 - **Database:** None
 
@@ -134,7 +134,40 @@ For stronger protection against misuse of the Web App URL:
 
 If `SHARED_SECRET` is not set in Apps Script, the secret check is skipped. If you set it, you must set the matching server variable.
 
-## How Email Delivery Works
+## Direct Email Option (Gmail Compose)
+
+The contact section shows the clickable address **saud.sardar20689@gmail.com** and an **Email Directly** button.
+
+### Email Directly Button
+
+The button opens Gmail's compose window in a new browser tab with the recipient and subject prefilled:
+
+```text
+https://mail.google.com/mail/?view=cm&fs=1&to=saud.sardar20689@gmail.com&su=Professional%20Inquiry%20-%20Saud%20Sardar
+```
+
+How the button works:
+
+- It is a normal HTML link (`<a href="..." target="_blank" rel="noopener noreferrer">`). It does not call the Express API and does not depend on Google Apps Script.
+- The `to` value fills the recipient as `saud.sardar20689@gmail.com`.
+- The `su` value fills the subject as `Professional Inquiry - Saud Sardar`.
+- The link only opens Gmail's compose window. It does not send the email automatically. The visitor writes the message and clicks **Send** in Gmail.
+- The visitor must be signed in to a Google account in the browser. If not signed in, Gmail asks the visitor to sign in first.
+- Works in desktop and mobile browsers that can open Gmail. If the browser cannot open Gmail, the visitor can copy the displayed email address.
+- If Google Apps Script is not configured or is temporarily unavailable, this button still works. The contact form shows an honest error, and the visitor can use **Email Directly** instead.
+- The link is defined in `client/src/data/profile.js` as `profile.emailComposeHref`. The button label is `contact.actions.email` in the same file, and the button is rendered in `client/src/sections/Contact.jsx`.
+
+### Clickable Email Address
+
+The visible address **saud.sardar20689@gmail.com** uses this link:
+
+```text
+mailto:saud.sardar20689@gmail.com?subject=Professional%20Inquiry%20-%20Saud%20Sardar
+```
+
+It opens the visitor's default email app with the same recipient and prefilled subject. This link is defined as `profile.emailHref` in `client/src/data/profile.js`. A `mailto:` link depends on an email app being set up on the device.
+
+## How Email Delivery Works (Contact Form)
 
 1. React submits the contact form to `POST /api/contact`.
 2. Express validates the fields and applies the existing rate limit of 8 submissions per 15 minutes per IP address.
@@ -229,7 +262,11 @@ Render notes:
 
 ## Testing
 
-1. Start the API with `GOOGLE_APPS_SCRIPT_URL` set.
+Test each contact method on its own. Do not use a fake success response to stand in for real email delivery.
+
+### Contact Form (Google Apps Script)
+
+1. Start the API with `GOOGLE_APPS_SCRIPT_URL` set to the deployed `/exec` URL.
 2. Submit the contact form at http://127.0.0.1:5173.
 3. The API should return `201` with `"delivered": true`.
 4. Check the Gmail inbox for `saud.sardar20689@gmail.com`.
@@ -240,9 +277,22 @@ Render notes:
 
 The email is only marked as sent when Apps Script returns `success: true` after `MailApp.sendEmail()` finishes. If the Apps Script URL or Gmail authorization is not set up, the API returns an honest error and the email is not sent.
 
+### Direct Email (Gmail Compose Button)
+
+1. Open the contact section at http://127.0.0.1:5173.
+2. Confirm `saud.sardar20689@gmail.com` is visible as a clickable link.
+3. Confirm the **Email Directly** button is visible on desktop and mobile widths.
+4. Click **Email Directly**. It should open a new browser tab with Gmail's compose window.
+5. Confirm the recipient is `saud.sardar20689@gmail.com` and the subject is `Professional Inquiry - Saud Sardar`. Sign in to Gmail if asked.
+6. Confirm the message body is empty and the email has not been sent. Gmail sends the email only when the visitor clicks **Send**.
+7. Stop the API or remove `GOOGLE_APPS_SCRIPT_URL`. Reload the page and confirm **Email Directly** still opens Gmail, while the contact form shows an honest error.
+8. Click the visible email address separately and confirm it uses the `mailto:` link for the visitor's email app.
+
+The direct-email option does not depend on the server. Gmail's compose window cannot confirm that a message was sent until the visitor clicks Send.
+
 ## Content Updates
 
-- Profile, contact details and section labels: `client/src/data/profile.js`
+- Profile, contact details, the Gmail compose link, the `mailto:` link and section labels: `client/src/data/profile.js`
 - Work history: `client/src/data/experience.js`
 - Expertise groups: `client/src/data/expertise.js`
 - Industry content: `client/src/data/industries.js`

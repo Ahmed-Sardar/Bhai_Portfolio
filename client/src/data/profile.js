@@ -6,7 +6,9 @@ export const profile = {
   phone: '+91 9770046636',
   phoneHref: 'tel:+919770046636',
   email: 'saud.sardar20689@gmail.com',
-  emailHref: 'mailto:saud.sardar20689@gmail.com',
+  emailHref: 'mailto:saud.sardar20689@gmail.com?subject=Professional%20Inquiry%20-%20Saud%20Sardar',
+  emailComposeHref:
+    'https://mail.google.com/mail/?view=cm&fs=1&to=saud.sardar20689@gmail.com&su=Professional%20Inquiry%20-%20Saud%20Sardar',
   resumeHref: '/resume/Saud-Sardar-Resume.pdf',
   resumeFileName: 'Saud-Sardar-Resume.pdf',
 };
@@ -77,7 +79,7 @@ export const contact = {
   },
   actions: {
     call: 'Call Now',
-    email: 'Send Email',
+    email: 'Email Directly',
     resume: 'Download Resume',
   },
   form: {
