@@ -48,6 +48,8 @@ export default function Footer() {
               </a>
               <a
                 href={profile.emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="break-all transition-colors hover:text-gold"
               >
                 {profile.email}

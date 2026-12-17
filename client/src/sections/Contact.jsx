@@ -55,6 +55,8 @@ export default function Contact() {
                     <dd className="mt-1 text-[15px] text-ivory/85">
                       <a
                         href={profile.emailHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="break-all transition-colors duration-300 hover:text-gold"
                       >
                         {profile.email}
