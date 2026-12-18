@@ -55,6 +55,14 @@ export default function Footer() {
                 {profile.email}
               </a>
               <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-gold"
+              >
+                LinkedIn
+              </a>
+              <a
                 href="#home"
                 className="mt-2 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold/90 transition-colors hover:text-gold"
               >

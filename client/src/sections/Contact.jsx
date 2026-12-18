@@ -1,4 +1,4 @@
-import { Download, Mail, MapPin, Phone } from 'lucide-react';
+import { Download, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
@@ -72,6 +72,20 @@ export default function Contact() {
                       {contact.labels.location}
                     </dt>
                     <dd className="mt-1 text-[15px] text-ivory/85">{profile.location}</dd>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-[22px_minmax(0,1fr)] gap-4 py-4">
+                  <Linkedin size={17} strokeWidth={1.6} className="mt-1 text-gold" aria-hidden="true" />
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/45">
+                      LinkedIn
+                    </dt>
+                    <dd className="mt-1 text-[15px] text-ivory/85">
+                      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors duration-300 hover:text-gold">
+                        View my LinkedIn profile
+                      </a>
+                    </dd>
                   </div>
                 </div>
               </dl>

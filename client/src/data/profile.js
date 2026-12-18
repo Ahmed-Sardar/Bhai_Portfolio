@@ -6,6 +6,7 @@ export const profile = {
   phone: '+91 9121025270',
   phoneHref: 'tel:+919121025270',
   email: 'saud.sardar20689@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/saud-sardar-15a15a53/',
   emailHref:
     'https://mail.google.com/mail/?view=cm&fs=1&to=saud.sardar20689@gmail.com&su=Professional%20Inquiry%20-%20Saud%20Sardar',
   emailComposeHref:
