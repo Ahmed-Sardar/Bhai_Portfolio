@@ -120,6 +120,7 @@ const roles = [
   {
     company: "BYJU'S Oman",
     pageBreakBefore: true,
+    spacingAfter: 15,
     title: 'Business Development Executive',
     dates: 'November 2020 – September 2022',
     location: 'Muscat, Oman · MENA region',
@@ -131,12 +132,14 @@ const roles = [
   },
   {
     company: 'Toppr Technologies',
+    spacingAfter: 15,
     title: 'Business Development Executive',
     dates: 'August 2019 – September 2020',
     summary: 'I worked in business development at Toppr Technologies, an online learning platform.',
   },
   {
     company: 'Pluga Pumps Motors',
+    spacingAfter: 15,
     title: 'Sales Executive',
     dates: 'March 2018 – June 2019',
     location: 'Mumbai (Konkan division) and Jabalpur (Mahakaushal region)',
@@ -148,6 +151,7 @@ const roles = [
   },
   {
     company: 'Sofcon India Pvt. Ltd.',
+    spacingAfter: 15,
     title: 'Maintenance Engineer',
     dates: 'September 2012 – May 2016',
     bullets: [
@@ -187,7 +191,7 @@ function measureRole(role) {
     });
   }
 
-  return height + 12;
+  return height + (role.spacingAfter ?? 12);
 }
 
 function addRole(role) {
@@ -257,11 +261,11 @@ function addRole(role) {
     bullets(role.bullets);
   }
 
-  setY(doc.y + 12);
+  setY(doc.y + (role.spacingAfter ?? 12));
 }
 
 function addEducationRow(qualification, year, institution, detail) {
-  ensureSpace(34);
+  ensureSpace(52);
   const y = doc.y;
 
   doc
@@ -275,7 +279,7 @@ function addEducationRow(qualification, year, institution, detail) {
     .fontSize(10)
     .fillColor(colors.navy)
     .text(qualification, M + 62, y + 1, { width: contentWidth - 62 });
-  setY(doc.y + 1);
+  setY(Math.max(doc.y + 2, y + 17));
 
   if (institution) {
     doc
@@ -283,7 +287,7 @@ function addEducationRow(qualification, year, institution, detail) {
       .fontSize(9.6)
       .fillColor(colors.charcoal)
       .text(institution, M + 62, doc.y, { width: contentWidth - 62 });
-    setY(doc.y + 1);
+    setY(doc.y + 2);
   }
 
   if (detail) {
@@ -292,10 +296,17 @@ function addEducationRow(qualification, year, institution, detail) {
       .fontSize(9)
       .fillColor(colors.muted)
       .text(detail, M + 62, doc.y, { width: contentWidth - 62 });
-    setY(doc.y + 1);
+    setY(doc.y + 2);
   }
 
-  setY(doc.y + 8);
+  const rowBottom = Math.max(doc.y + 2, y + 33);
+  doc
+    .moveTo(M + 62, rowBottom + 3)
+    .lineTo(M + contentWidth, rowBottom + 3)
+    .strokeColor(colors.light)
+    .lineWidth(0.55)
+    .stroke();
+  setY(rowBottom + 10);
 }
 
 // Header band and portrait
@@ -381,10 +392,6 @@ addEducationRow(
 addEducationRow('B.Tech/B.E.', '2012', 'Samrat Ashok Technology Institution, Vidisha');
 addEducationRow('12th', '2008');
 addEducationRow('10th', '2005');
-
-// Personal profile
-sectionTitle('Personal Profile');
-paragraph('I am based in Hyderabad, India, and speak English and Hindi.');
 
 // Footers
 const range = doc.bufferedPageRange();
