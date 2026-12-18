@@ -99,10 +99,10 @@ const roles = [
     title: 'Senior Business Development and Operations Executive',
     dates: 'February 2024 – Present',
     bullets: [
-      'Lead end-to-end patient consultations and explain hair transplant procedures, expectations, risks and pre- and post-operative care guidelines.',
-      'Manage package negotiations and conversions while balancing patient satisfaction with organizational revenue goals.',
-      'Act as the primary point of contact for patient queries before and after procedures, building trust and long-term engagement.',
-      'Coordinate across departments to align clinical requirements, patient needs and management systems.',
+      'I lead end-to-end patient consultations and explain hair transplant procedures, expectations, risks and pre- and post-operative care guidelines.',
+      'I manage package negotiations and conversions while balancing patient satisfaction with organizational revenue goals.',
+      'I act as the primary point of contact for patient queries before and after procedures, building trust and long-term engagement.',
+      'I coordinate across departments to align clinical requirements, patient needs and management systems.',
     ],
   },
   {
@@ -111,9 +111,9 @@ const roles = [
     dates: 'October 2022 – November 2023',
     location: 'Delhi NCR and Hyderabad',
     bullets: [
-      'Consulted working professionals across Engineering, Medical, Commerce and other fields to understand their academic profiles and career needs.',
-      "Conducted video consultations and recommended suitable programs based on each prospect's background and goals.",
-      'Followed up with prospects, resolved product doubts, negotiated fee structures and closed deals.',
+      'I consulted working professionals across Engineering, Medical, Commerce and other fields to understand their academic profiles and career needs.',
+      "I conducted video consultations and recommended suitable programs based on each prospect's background and goals.",
+      'I followed up with prospects, resolved product doubts, negotiated fee structures and closed deals.',
     ],
   },
   {
@@ -122,16 +122,16 @@ const roles = [
     dates: 'November 2020 – September 2022',
     location: 'Muscat, Oman · MENA region',
     bullets: [
-      'Worked on-site in Muscat, Oman, driving business development for the MENA region.',
-      'Cold-called assigned leads and generated prospects; consulted parents of K–12 learners from India, Pakistan, Bangladesh, Oman, Saudi Arabia, Qatar and Kuwait.',
-      "Understood students' academic requirements, conducted video consultations, recommended the right solution, negotiated fees and closed deals.",
+      'I worked on-site in Muscat, Oman, driving business development for the MENA region.',
+      'I cold-called assigned leads and generated prospects; consulted parents of K–12 learners from India, Pakistan, Bangladesh, Oman, Saudi Arabia, Qatar and Kuwait.',
+      "I understood students' academic requirements, conducted video consultations, recommended the right solution, negotiated fees and closed deals.",
     ],
   },
   {
     company: 'Toppr Technologies',
     title: 'Business Development Executive',
     dates: 'August 2019 – September 2020',
-    summary: 'Business development role at Toppr Technologies, an online learning platform.',
+    summary: 'I worked in business development at Toppr Technologies, an online learning platform.',
   },
   {
     company: 'Pluga Pumps Motors',
@@ -139,9 +139,9 @@ const roles = [
     dates: 'March 2018 – June 2019',
     location: 'Mumbai (Konkan division) and Jabalpur (Mahakaushal region)',
     bullets: [
-      'Appointed new dealers, managed existing dealer relationships and developed sales channels across the Konkan division of Maharashtra and the Mahakaushal region of Madhya Pradesh.',
-      'Ensured existing dealer buffer stock and carried out market research and market development.',
-      'Sold vertical submersible pumps (V-3 to V-8, 0.5–75 hp), horizontal and vertical openwell pumps, monoblocks, minimonoblocks, oil-filled pumps and solar pump sets.',
+      'I appointed new dealers, managed existing dealer relationships and developed sales channels across the Konkan division of Maharashtra and the Mahakaushal region of Madhya Pradesh.',
+      'I ensured existing dealer buffer stock and carried out market research and market development.',
+      'I sold vertical submersible pumps (V-3 to V-8, 0.5–75 hp), horizontal and vertical openwell pumps, monoblocks, minimonoblocks, oil-filled pumps and solar pump sets.',
     ],
   },
   {
@@ -149,8 +149,8 @@ const roles = [
     title: 'Maintenance Engineer',
     dates: 'September 2012 – May 2016',
     bullets: [
-      'Maintained VFDs and AC drives used to control the RPM of motors.',
-      'Maintained PLC devices.',
+      'I maintained VFDs and AC drives used to control the RPM of motors.',
+      'I maintained PLC devices.',
     ],
   },
 ];
@@ -313,7 +313,7 @@ doc
   .fontSize(8.7)
   .fillColor(colors.pale)
   .text(
-    'Hyderabad, India   •   +91 9770046636   •   saud.sardar20689@gmail.com   •   English, Hindi',
+    'Hyderabad, India   •   +91 9121025270   •   saud.sardar20689@gmail.com   •   English, Hindi',
     M,
     112,
     { width: contentWidth }
@@ -324,7 +324,7 @@ setY(180);
 // Profile summary
 sectionTitle('Profile Summary');
 paragraph(
-  'Business development and operations professional with 10+ years of experience across healthcare, EdTech and manufacturing. Skilled in patient consultation, sales strategy, B2B and B2C sales, channel and distributor management, package and fee negotiation, and client relationship management. MBA/PGDM in Marketing and Operations Management with a customer-centric approach and strong cross-functional coordination.'
+  'I am a business development and operations professional with 10+ years of experience across healthcare, EdTech and manufacturing. My strengths include patient consultation, sales strategy, B2B and B2C sales, channel and distributor management, package and fee negotiation, and client relationship management. I hold an MBA/PGDM in Marketing and Operations Management and bring a customer-centric approach and strong cross-functional coordination.'
 );
 
 // Core skills
@@ -351,7 +351,7 @@ addEducationRow('10th', '2005');
 
 // Personal profile
 sectionTitle('Personal Profile');
-paragraph('Location: Hyderabad, India   |   Languages: English, Hindi');
+paragraph('I am based in Hyderabad, India, and speak English and Hindi.');
 
 // Footers
 const range = doc.bufferedPageRange();

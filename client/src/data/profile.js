@@ -3,8 +3,8 @@ export const profile = {
   shortName: 'Saud',
   title: 'Senior Business Development and Operations Executive',
   location: 'Hyderabad, India',
-  phone: '+91 9770046636',
-  phoneHref: 'tel:+919770046636',
+  phone: '+91 9121025270',
+  phoneHref: 'tel:+919121025270',
   email: 'saud.sardar20689@gmail.com',
   emailHref:
     'https://mail.google.com/mail/?view=cm&fs=1&to=saud.sardar20689@gmail.com&su=Professional%20Inquiry%20-%20Saud%20Sardar',
@@ -43,9 +43,9 @@ export const about = {
   eyebrow: '01 — Profile',
   heading: 'A Professional Journey Built on Relationships and Results',
   paragraphs: [
-    'Saud Sardar is a business development and operations professional with more than a decade of experience building trust, advancing conversations and delivering results. His career spans healthcare, education and manufacturing — three industries where clear communication and consistent follow-through matter most.',
-    'At Eugenix Hair Science, he guides patients through the full treatment journey. He leads consultations, explains procedures and expectations, manages package conversations and stays available before and after care. He also coordinates across teams so clinical, operational and patient priorities stay aligned.',
-    "His earlier roles at upGrad, BYJU'S Oman and Toppr Technologies sharpened his ability to consult professionals and families, convert leads and close deals. At Pluga Pumps Motors, he built dealer and channel networks, while his engineering years at Sofcon India gave him a technical foundation in VFDs, AC drives and PLC systems.",
+    'I am a business development and operations professional with more than a decade of experience building trust, advancing conversations and delivering results. My career spans healthcare, education and manufacturing — three industries where clear communication and consistent follow-through matter most.',
+    'At Eugenix Hair Science, I guide patients through the full treatment journey. I lead consultations, explain procedures and expectations, manage package conversations and stay available before and after care. I also coordinate across teams so clinical, operational and patient priorities stay aligned.',
+    "My earlier roles at upGrad, BYJU'S Oman and Toppr Technologies sharpened my ability to consult professionals and families, convert leads and close deals. At Pluga Pumps Motors, I built dealer and channel networks, while my engineering years at Sofcon India gave me a technical foundation in VFDs, AC drives and PLC systems.",
   ],
   closing:
     'The common thread across every role is simple: listen carefully, advise honestly and protect the relationship for the long term.',
@@ -85,7 +85,7 @@ export const contact = {
   },
   form: {
     title: 'Send a Message',
-    note: 'Share a few details and Saud will get back to you.',
+    note: 'Share a few details and I will get back to you.',
     privacy: 'Your details are used only to respond to your enquiry.',
   },
 };
