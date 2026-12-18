@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputPath = path.resolve(__dirname, '../public/Saud-Sardar-Resume.pdf');
+const photoPath = path.resolve(__dirname, '../assets/saud-sardar-resume-photo.jpg');
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
@@ -52,7 +53,7 @@ function ensureSpace(needed) {
 }
 
 function sectionTitle(title) {
-  ensureSpace(38);
+  ensureSpace(44);
   const y = doc.y + 2;
   doc
     .font('Helvetica-Bold')
@@ -65,31 +66,31 @@ function sectionTitle(title) {
     .strokeColor(colors.light)
     .lineWidth(0.8)
     .stroke();
-  setY(y + 23);
+  setY(y + 26);
 }
 
 function paragraph(text, options = {}) {
-  const { size = 9.3, color = colors.charcoal, font = 'Helvetica', lineGap = 2.4 } = options;
+  const { size = 10, color = colors.charcoal, font = 'Helvetica', lineGap = 3 } = options;
   doc.font(font).fontSize(size).fillColor(color);
   const height = doc.heightOfString(text, { width: contentWidth, lineGap });
   ensureSpace(height + 4);
   doc.text(text, M, doc.y, { width: contentWidth, lineGap });
-  setY(doc.y + 4);
+  setY(doc.y + 5);
 }
 
 function bullets(items) {
   items.forEach((item) => {
-    doc.font('Helvetica').fontSize(9.2);
-    const height = doc.heightOfString(item, { width: contentWidth - 13, lineGap: 2.2 });
-    ensureSpace(height + 5);
+    doc.font('Helvetica').fontSize(9.8);
+    const height = doc.heightOfString(item, { width: contentWidth - 13, lineGap: 3 });
+    ensureSpace(height + 6);
     const y = doc.y;
     doc.circle(M + 2.4, y + 4.7, 1.5).fill(colors.gold);
     doc
       .font('Helvetica')
-      .fontSize(9.2)
+      .fontSize(9.8)
       .fillColor(colors.charcoal)
-      .text(item, M + 13, y, { width: contentWidth - 13, lineGap: 2.2 });
-    setY(doc.y + 2.2);
+      .text(item, M + 13, y, { width: contentWidth - 13, lineGap: 3 });
+    setY(doc.y + 3.5);
   });
 }
 
@@ -118,6 +119,7 @@ const roles = [
   },
   {
     company: "BYJU'S Oman",
+    pageBreakBefore: true,
     title: 'Business Development Executive',
     dates: 'November 2020 – September 2022',
     location: 'Muscat, Oman · MENA region',
@@ -158,37 +160,43 @@ const roles = [
 function measureRole(role) {
   let height = 0;
 
-  doc.font('Times-Bold').fontSize(13.2);
+  doc.font('Times-Bold').fontSize(13.8);
   height += doc.heightOfString(role.company, { width: contentWidth - 118, lineGap: 1 });
   height += 1.5;
 
-  doc.font('Helvetica-Bold').fontSize(9.4);
+  doc.font('Helvetica-Bold').fontSize(9.8);
   height += doc.heightOfString(role.title, { width: contentWidth, lineGap: 1 });
 
   if (role.location) {
     height += 1.5;
-    doc.font('Helvetica-Oblique').fontSize(8.4);
+    doc.font('Helvetica-Oblique').fontSize(8.8);
     height += doc.heightOfString(role.location, { width: contentWidth, lineGap: 1 });
   }
 
   height += 5;
 
   if (role.summary) {
-    doc.font('Helvetica').fontSize(9.2);
-    height += doc.heightOfString(role.summary, { width: contentWidth, lineGap: 2.2 }) + 3;
+    doc.font('Helvetica').fontSize(9.8);
+    height += doc.heightOfString(role.summary, { width: contentWidth, lineGap: 3 }) + 4;
   }
 
   if (role.bullets?.length) {
-    doc.font('Helvetica').fontSize(9.2);
+    doc.font('Helvetica').fontSize(9.8);
     role.bullets.forEach((bullet) => {
-      height += doc.heightOfString(bullet, { width: contentWidth - 13, lineGap: 2.2 }) + 2.2;
+      height += doc.heightOfString(bullet, { width: contentWidth - 13, lineGap: 3 }) + 3.5;
     });
   }
 
-  return height + 9;
+  return height + 12;
 }
 
 function addRole(role) {
+  if (role.pageBreakBefore) {
+    doc.addPage();
+    setY(60);
+    sectionTitle('Professional Experience (continued)');
+  }
+
   const estimated = measureRole(role);
   const availableOnFreshPage = doc.page.height - 124;
 
@@ -202,14 +210,14 @@ function addRole(role) {
   const startY = doc.y;
   doc
     .font('Times-Bold')
-    .fontSize(13.2)
+    .fontSize(13.8)
     .fillColor(colors.navy)
     .text(role.company, M, startY, { width: contentWidth - 118, lineGap: 1 });
   const afterCompany = doc.y;
 
   doc
     .font('Helvetica-Bold')
-    .fontSize(7.8)
+    .fontSize(8)
     .fillColor(colors.muted)
     .text(role.dates.toUpperCase(), M, startY + 2.5, {
       width: contentWidth,
@@ -221,35 +229,35 @@ function addRole(role) {
   setY(afterCompany + 1);
   doc
     .font('Helvetica-Bold')
-    .fontSize(9.4)
+    .fontSize(9.8)
     .fillColor(colors.gold)
     .text(role.title, M, doc.y, { width: contentWidth, lineGap: 1 });
 
   if (role.location) {
-    setY(doc.y + 1.5);
+    setY(doc.y + 2);
     doc
       .font('Helvetica-Oblique')
-      .fontSize(8.4)
+      .fontSize(8.8)
       .fillColor(colors.muted)
       .text(role.location, M, doc.y, { width: contentWidth, lineGap: 1 });
   }
 
-  setY(doc.y + 5);
+  setY(doc.y + 6);
 
   if (role.summary) {
     doc
       .font('Helvetica')
-      .fontSize(9.2)
+      .fontSize(9.8)
       .fillColor(colors.charcoal)
-      .text(role.summary, M, doc.y, { width: contentWidth, lineGap: 2.2 });
-    setY(doc.y + 3);
+      .text(role.summary, M, doc.y, { width: contentWidth, lineGap: 3 });
+    setY(doc.y + 4);
   }
 
   if (role.bullets?.length) {
     bullets(role.bullets);
   }
 
-  setY(doc.y + 9);
+  setY(doc.y + 12);
 }
 
 function addEducationRow(qualification, year, institution, detail) {
@@ -258,13 +266,13 @@ function addEducationRow(qualification, year, institution, detail) {
 
   doc
     .font('Times-Bold')
-    .fontSize(20)
+    .fontSize(21)
     .fillColor(colors.gold)
     .text(year, M, y, { width: 58, lineBreak: false });
 
   doc
     .font('Helvetica-Bold')
-    .fontSize(9.6)
+    .fontSize(10)
     .fillColor(colors.navy)
     .text(qualification, M + 62, y + 1, { width: contentWidth - 62 });
   setY(doc.y + 1);
@@ -272,7 +280,7 @@ function addEducationRow(qualification, year, institution, detail) {
   if (institution) {
     doc
       .font('Helvetica')
-      .fontSize(9.1)
+      .fontSize(9.6)
       .fillColor(colors.charcoal)
       .text(institution, M + 62, doc.y, { width: contentWidth - 62 });
     setY(doc.y + 1);
@@ -281,7 +289,7 @@ function addEducationRow(qualification, year, institution, detail) {
   if (detail) {
     doc
       .font('Helvetica-Oblique')
-      .fontSize(8.6)
+      .fontSize(9)
       .fillColor(colors.muted)
       .text(detail, M + 62, doc.y, { width: contentWidth - 62 });
     setY(doc.y + 1);
@@ -290,34 +298,49 @@ function addEducationRow(qualification, year, institution, detail) {
   setY(doc.y + 8);
 }
 
-// Header band
-doc.rect(0, 0, pageWidth, 152).fill(colors.navy);
-doc.rect(0, 148, pageWidth, 4).fill(colors.gold);
+// Header band and portrait
+doc.rect(0, 0, pageWidth, 162).fill(colors.navy);
+doc.rect(0, 158, pageWidth, 4).fill(colors.gold);
+
+const photo = { x: pageWidth - M - 88, y: 24, width: 88, height: 108 };
+doc.image(photoPath, photo.x, photo.y, {
+  cover: [photo.width - 4, photo.height - 4],
+  align: 'center',
+  valign: 'center',
+});
+doc
+  .rect(photo.x - 2, photo.y - 2, photo.width, photo.height)
+  .lineWidth(1.5)
+  .strokeColor(colors.gold)
+  .stroke();
 
 doc
   .font('Times-Bold')
   .fontSize(31)
   .fillColor(colors.ivory)
-  .text('SAUD SARDAR', M, 42, { characterSpacing: 1.2 });
+  .text('SAUD SARDAR', M, 36, { width: contentWidth - 112, characterSpacing: 1.2 });
 
 doc
   .font('Helvetica')
   .fontSize(10.6)
   .fillColor(colors.gold)
-  .text('Senior Business Development and Operations Executive', M, 83, {
+  .text('Senior Business Development and Operations Executive', M, 77, {
+    width: contentWidth - 112,
     characterSpacing: 0.2,
   });
 
 doc
   .font('Helvetica')
-  .fontSize(8.7)
+  .fontSize(8.2)
   .fillColor(colors.pale)
-  .text(
-    'Hyderabad, India   •   +91 9121025270   •   saud.sardar20689@gmail.com   •   English, Hindi',
-    M,
-    112,
-    { width: contentWidth }
-  );
+  .text('Hyderabad, India   •   +91 9121025270', M, 110, {
+    width: contentWidth - 112,
+    lineBreak: false,
+  })
+  .text('saud.sardar20689@gmail.com   •   English, Hindi', M, 125, {
+    width: contentWidth - 112,
+    lineBreak: false,
+  });
 
 setY(180);
 
