@@ -346,7 +346,7 @@ doc
   .font('Helvetica')
   .fontSize(8.2)
   .fillColor(colors.pale)
-  .text('linkedin.com/in/saud-sardar-15a15a53', M, 140, {
+  .text('LinkedIn', M, 140, {
     width: contentWidth - 112,
     lineBreak: false,
     link: 'https://www.linkedin.com/in/saud-sardar-15a15a53/',
